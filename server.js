@@ -127,7 +127,7 @@ export function createApp({ db, trustProxy = false }) {
     if (!st || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end('<meta charset="utf-8"><p dir="rtl">الصفحة غير موجودة. <a href="/">ارجعي للمكتبة</a></p>'); }
     const etag = `W/"${st.size}-${Math.round(st.mtimeMs)}"`;
     res.setHeader('ETag', etag); res.setHeader('Vary', 'Accept-Encoding');
-    res.setHeader('Cache-Control', /^\/(bg|fonts|icons)\//.test(rel) ? 'public, max-age=604800' : 'no-cache');
+    res.setHeader('Cache-Control', /^\/(bg|fonts|icons|intro)\//.test(rel) ? 'public, max-age=604800' : 'no-cache');
     if (req.headers['if-none-match'] === etag) { res.writeHead(304); return res.end(); }
     let data = null; const ae = req.headers['accept-encoding'] || '', enc = /text|manifest/.test(type) && (/\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : '');
     if (enc) {
