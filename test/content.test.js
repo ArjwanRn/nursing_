@@ -28,7 +28,11 @@ test('comparisons, notes and dates are valid', () => {
   for (const d of [...D.UV.map(u => u[0]), ...Object.values(D.FX), D.FN]) assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
 });
 test('every file the offline copy needs exists', () => {
-  const core = vm.runInNewContext('let self={addEventListener(){}};' + read('sw.js') + ';CORE');
+  const core = vm.runInNewContext('let self={addEventListener(){}};' + read('sw.js') + ';CORE.concat(PICS)');
   for (const f of core) if (f !== './') assert.ok(fs.existsSync(new URL(f, P)), f);
   for (const m of read('index.html').matchAll(/(?:src|href)="([^"]+)"/g)) { assert.ok(fs.existsSync(new URL(m[1], P)), m[1]); }
+});
+test('page scripts load together without clashing names', () => {
+  const files = [...read('index.html').matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => f !== 'js/intro.js');
+  new vm.Script(files.map(read).join('\n'));
 });
