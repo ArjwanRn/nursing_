@@ -14,7 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
-      - uses: actions/configure-pages@v5
+      - id: p
+        uses: actions/configure-pages@v5
+      # Link previews need the full address of the picture; this follows any rename
+      - run: sed -i "s#content=\"thumb.png\"#content=\"${BASE%/}/thumb.png\"#" public/index.html
+        env: { BASE: "${{ steps.p.outputs.base_url }}" }
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
       - id: d
