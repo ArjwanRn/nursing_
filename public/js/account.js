@@ -52,7 +52,7 @@ V.account=account;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(location.hash=='#account')account()});
 // Saves the whole site for use without internet and says so under the home page
 let ofs=0;
-const ofl=()=>{const e=$('of');if(e){e.className=ofs==2?'ok':'';e.textContent=ofs==2?'✓ الموقع كامل محفوظ، ويفتح بدون نت':ofs==1?'جاري حفظ الموقع عشان يفتح بدون نت…':''}};
+const ofl=()=>{const e=$('of');if(e){e.className=ofs==2?'ok':'';e.innerHTML=ofs==2?bi('✓ Works without internet','✓ الموقع يفتح بدون نت'):ofs==1?bi('Preparing to work without internet…','جاري التجهيز عشان يفتح بدون نت…'):''}};
 const saveAll=async()=>{const s=(await navigator.serviceWorker.ready).active,ch=new MessageChannel();if(!ofs)ofs=1;ofl();ch.port1.onmessage=e=>{ofs=e.data?2:0;ofl();if(!e.data)addEventListener('online',saveAll,{once:true})};s.postMessage('save-all',[ch.port2])};
 if('serviceWorker'in navigator&&location.protocol!='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',saveAll);saveAll();navigator.storage?.persist?.().catch(()=>{})}
 draw();boot();

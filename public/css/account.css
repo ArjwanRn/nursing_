@@ -9,4 +9,4 @@
 .acf .fb input{position:absolute;opacity:0;width:1px;height:1px}.acf .fb:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .acf summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 #am{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--card2);font-weight:700}#am.ok{background:#1f5a3b}#am.no{background:#6b2831}
-#of{text-align:center;color:var(--mu);font-size:15px;margin:4px 0}#of.ok{color:#8fe0a8}
+#of{text-align:center;color:var(--mu);font-size:15px;margin:26px 0 0}#of.ok{color:#8fe0a8}#of+#sy{margin-top:10px}#of:empty{margin:0}#of:empty+#sy{margin-top:26px}
