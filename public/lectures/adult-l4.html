@@ -221,19 +221,20 @@ var NOFACE=`bool face(vec3 p){return p.z>-.012;}
 var SK=`bool face(vec3 p){return p.z>-.012;}
 float gT,gB,gH,gG,gV,gW,gC,gF,pq;
 void fl(vec3 p){pq=smoothstep(3.3,2.5,abs(p.x+.2))*smoothstep(-3.0,-2.5,p.z);
- float pv=ns(p*vec3(2.2,.0,2.2)+3.)*4.,pt=(floor(pv)+smoothstep(.55,1.,fract(pv)))*.09*(1.-.85*u[6])*smoothstep(.35,.8,u[0]);
- gT=1.70+.05*sin(p.x*2.1+p.z)+.05*ns(p*2.)+u[0]*pq*(.42+pt)-u[3]*.26*pq;
+ bool nr=abs(p.y-2.)<.95;float pv=nr&&u[0]>.02?ns(p*vec3(2.2,.0,2.2)+3.)*4.:0.,pt=(floor(pv)+smoothstep(.55,1.,fract(pv)))*.09*(1.-.85*u[6])*smoothstep(.35,.8,u[0]);
+ gT=1.70+.05*sin(p.x*2.1+p.z)+(nr?.05*ns(p*2.):.025)+u[0]*pq*(.42+pt)-u[3]*.26*pq;
  gB=1.02+(.13-.09*u[3]*pq)*sin(p.x*5.)-u[0]*pq*(.22-.30*sin(p.x*5.));
+ gF=9.;gC=u[6]>.02?gT+.24*u[6]*smoothstep(2.7,2.2,abs(p.x))*smoothstep(-2.8,-2.3,p.z):gT;
+ if(p.z<-.8){gH=gG=gV=gW=-p.z-.42;}else{
  gH=min(cp(p,vec3(-.5,-2.0,.02),vec3(1.0,4.1,.02),.10,.045),el(p-vec3(-.55,-2.1,0),vec3(.30,.38,.24)));
  float k=.82+.42*u[1];gG=min(el(p-vec3(1.12,.22,0),vec3(.44,.40,.30)*k),min(el(p-vec3(1.62,-.12,0),vec3(.46,.42,.32)*k),el(p-vec3(1.05,-.36,0),vec3(.40,.38,.30)*k)));
  gG=sm(gG,cp(p,vec3(1.0,.2,0),vec3(.16,.62,0),.15,.12),.2);
  gV=length(vec2(p.y+1.45-.16*sin(p.x*1.1),p.z))-.17*(1.+.3*u[2]);
  float cx=clamp(floor((p.x-.314)/1.2566+.5),-3.,3.);if(cx>-.5&&cx<1.5)cx=p.x<.95?-1.:2.;
  float yy=clamp(p.y,-1.45,.72+.35*u[0]*step(abs(cx),2.5));gV=min(gV,length(vec3(p.x-.314-cx*1.2566-.05*sin(p.y*4.),p.y-yy,p.z))-.055*(1.+1.1*u[2]));
- gW=length(vec2(p.y+2.0-.14*sin(p.x*1.1+.6),p.z))-.19;
- gC=u[6]>.02?gT+.24*u[6]*smoothstep(2.7,2.2,abs(p.x))*smoothstep(-2.8,-2.3,p.z):gT;
- gF=9.;if(u[4]>.02){vec2 c=floor(p.xz*1.7),q=fract(p.xz*1.7)-.5;float r=h3(vec3(c,3.));if(r<.55)gF=el(vec3(q.x/1.7+.1*(r-.3),p.y-gT-.05-.12*r*p.x*0.,q.y/1.7),vec3(.25,.05,.19)*(.35+.65*u[4])*(.7+.8*r));}}
-float map(vec3 p){fl(p);float b=max(max(abs(p.x)-5.,-3.1-p.y),max(p.z,-3.2-p.z));float d=max(p.y-gC,b)*.62;
+ gW=length(vec2(p.y+2.0-.14*sin(p.x*1.1+.6),p.z))-.19;}
+ if(u[4]>.02&&nr){vec2 c=floor(p.xz*1.7),q=fract(p.xz*1.7)-.5;float r=h3(vec3(c,3.));if(r<.55)gF=el(vec3(q.x/1.7+.1*(r-.3),p.y-gT-.05-.12*r*p.x*0.,q.y/1.7),vec3(.25,.05,.19)*(.35+.65*u[4])*(.7+.8*r));}}
+float map(vec3 p){if(p.z>1.)return p.z-.5;fl(p);float b=max(max(abs(p.x)-5.,-3.1-p.y),max(p.z,-3.2-p.z));float d=max(p.y-gC,b)*.62;
  if(gF<8.)d=min(d,max(gF*.5,max(abs(p.x)-4.9,max(p.z-.05,-3.2-p.z))));
  d=min(d,min(gH*.85,gG*.8));return min(d,max(min(gV,gW),abs(p.x)-5.)*.8);}
 vec3 col(vec3 p,vec3 n,inout float sp){fl(p);float m=ns(p*5.);
